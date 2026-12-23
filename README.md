@@ -37,3 +37,17 @@ CSSセレクタを用いてWebページからRSSフィードを作成するツ�
 ## スポンサー
 
 brss が役に立ったら、開発・メンテナンスを支援するために [GitHub Sponsors](https://github.com/sponsors/takumi3488) でのスポンサーをご検討ください。
+
+## 開発
+
+[Bun](https://bun.com/) 1.5 を使います。DB のテーブルは `init.sql` で作成します。
+
+```bash
+bun install
+bun run dev         # 開発サーバー
+bun run build       # ビルド
+bun run check       # 型チェック
+bun run lint        # lint
+bun run fmt --check # 整形の確認
+bun run fix         # 整形と lint の自動修正
+```

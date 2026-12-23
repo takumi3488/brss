@@ -23,8 +23,8 @@ export default async function extractData(
   const res = await fetch(url, {
     cache: cache ? undefined : "no-cache",
     next: {
-      revalidate: cache ? 60 * 15 : undefined
-    }
+      revalidate: cache ? 60 * 15 : undefined,
+    },
   });
   // 一覧ページを取得
   if (!res.ok) return { msg: `${url} の取得に失敗しました` };
@@ -55,12 +55,10 @@ export default async function extractData(
     .map((_, el) => $(el).text().trim())
     .toArray()
     .map((date) => textToDatetime(date));
-  if (
-    !(
-      articleLinks.length === articleTitles.length &&
-      articleTitles.length === articleDates.length
-    )
-  ) {
+  if (!(
+    articleLinks.length === articleTitles.length &&
+    articleTitles.length === articleDates.length
+  )) {
     return {
       msg: `記事のリンク,タイトル,更新日時の数が一致しません\n記事のリンク: ${articleLinks.length}個\n記事のタイトル: ${articleTitles.length}個\n記事の更新日時: ${articleDates.length}個`,
     };

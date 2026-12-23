@@ -1,0 +1,6 @@
+[fmt]
+ignorePatterns = [
+  # Distributed by Terraform
+  "renovate.json5",
+  "**/*.md",
+]
