@@ -6,8 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "fix": "prettier --write --ignore-path .gitignore './**/*.{js,jsx,ts,tsx,json,css}' && next lint --fix"
+    "check": "bun check --no-script",
+    "fmt": "bun fmt --no-script",
+    "lint": "bun lint --no-script",
+    "fix": "bun fmt --no-script && bun lint --no-script --fix"
   },
   "dependencies": {
     "@vercel/postgres": "^0.5.0",
@@ -26,9 +28,7 @@
     "autoprefixer": "^10",
     "eslint": "^8",
     "eslint-config-next": "13.5.4",
-    "eslint-config-prettier": "^9.0.0",
     "postcss": "^8",
-    "prettier": "^3.0.3",
     "tailwindcss": "^3",
     "typescript": "^5"
   }
